@@ -1,0 +1,174 @@
+WindowManager:
+    HostScreen:
+        name: 'host'
+    VotingScreen:
+        name: 'voting'
+    RevealScreen:
+        name: 'reveal'
+
+<HostScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.05, 0.05, 0.1, 1 # Dark Navy
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 40
+        spacing: 30
+
+        Label:
+            text: "WHO DARES WINS"
+            font_size: '48sp'
+            bold: True
+            color: 0, 0.8, 1, 1 # Cyan
+            size_hint_y: 0.3
+
+        TextInput:
+            id: question_input
+            hint_text: "Enter a Yes/No question..."
+            multiline: False
+            font_size: '24sp'
+            padding: [20, 20]
+            background_color: 0.1, 0.1, 0.2, 1
+            foreground_color: 1, 1, 1, 1
+            cursor_color: 0, 0.8, 1, 1
+            size_hint_y: 0.2
+
+        Button:
+            text: "START GAME"
+            font_size: '32sp'
+            bold: True
+            background_normal: ''
+            background_color: 0, 0.6, 0.4, 1 # Emerald Green
+            size_hint_y: 0.2
+            on_release: root.start_game()
+
+<VotingScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.05, 0.05, 0.1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 40
+        spacing: 20
+
+        # Question Display
+        Label:
+            text: app.root.game_data['question'] if app.root else ""
+            font_size: '28sp'
+            halign: 'center'
+            valign: 'middle'
+            text_size: self.width, None
+            size_hint_y: 0.3
+            opacity: 1 if root.pass_to_next == "false" else 0
+
+        # Voting Buttons Area
+        RelativeLayout:
+            size_hint_y: 0.5
+            
+            # THE VOTING UI
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: 20
+                opacity: 1 if root.pass_to_next == "false" else 0
+                disabled: root.pass_to_next == "true"
+                
+                Button:
+                    text: "YES"
+                    font_size: '60sp'
+                    bold: True
+                    background_normal: ''
+                    background_color: 0.1, 0.8, 0.2, 1 # Bright Green
+                    on_press: 
+                        self.background_color = [0.2, 1, 0.4, 1]
+                        root.vote('YES')
+                
+                Button:
+                    text: "NO"
+                    font_size: '60sp'
+                    bold: True
+                    background_normal: ''
+                    background_color: 0.8, 0.1, 0.2, 1 # Bright Red
+                    on_press: 
+                        self.background_color = [1, 0.2, 0.4, 1]
+                        root.vote('NO')
+
+            # THE PASS MESSAGE UI
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: 20
+                opacity: 1 if root.pass_to_next == "true" else 0
+                disabled: root.pass_to_next == "false"
+
+                Label:
+                    text: "VOTE RECORDED!"
+                    font_size: '32sp'
+                    color: 1, 1, 0, 1 # Yellow
+                
+                Label:
+                    text: "Pass to next player"
+                    font_size: '24sp'
+                
+                Button:
+                    text: "NEXT PLAYER"
+                    font_size: '32sp'
+                    background_normal: ''
+                    background_color: 0, 0.4, 0.8, 1 # Blue
+                    on_release: root.next_player()
+
+        # Finish Voting Button
+        Button:
+            text: "FINISH VOTING & REVEAL"
+            size_hint_y: 0.15
+            font_size: '20sp'
+            background_normal: ''
+            background_color: 0.2, 0.2, 0.3, 1
+            on_release: root.finish_voting()
+
+<RevealScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.05, 0.05, 0.1, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 20
+
+        Label:
+            text: "THE RESULT..."
+            font_size: '32sp'
+            size_hint_y: 0.2
+            color: 0.8, 0.8, 0.8, 1
+
+        AnchorLayout:
+            size_hint_y: 0.5
+            Label:
+                text: root.reveal_text
+                font_size: '120sp'
+                bold: True
+                color: (1, 0.5, 0, 1) if root.final_result == "" else (0, 1, 0.5, 1)
+
+        Label:
+            text: root.final_result
+            font_size: '32sp'
+            size_hint_y: 0.2
+            color: 1, 1, 1, 1
+
+        Button:
+            text: "PLAY AGAIN"
+            size_hint_y: 0.15
+            font_size: '24sp'
+            background_normal: ''
+            background_color: 0, 0.6, 0.4, 1
+            on_release: app.root.current = 'host'

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who Dares Wins - Party Game</title>
+    <meta name="description" content="An anonymous Yes/No party game for suspenseful reveals.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app" class="app-container">
+        <!-- Welcome Screen -->
+        <section id="screen-welcome" class="screen active">
+            <h1 class="title">WHO DARES WINS</h1>
+            <div class="card">
+                <p class="intro-text">The anonymous party game of tough questions and suspenseful reveals.</p>
+                <button id="btn-begin" class="btn-primary">BEGIN GAME</button>
+            </div>
+        </section>
+
+        <!-- Player Selection Screen -->
+        <section id="screen-players" class="screen">
+            <h2 class="section-title">HOW MANY PLAYERS?</h2>
+            <div class="players-grid">
+                <button class="btn-player" data-count="1">1</button>
+                <button class="btn-player" data-count="2">2</button>
+                <button class="btn-player" data-count="3">3</button>
+                <button class="btn-player" data-count="4">4</button>
+                <button class="btn-player" data-count="5">5</button>
+                <button class="btn-player" data-count="6">6</button>
+            </div>
+            <div class="custom-players">
+                <input type="number" id="input-custom-players" placeholder="Any..." min="1">
+                <button id="btn-custom-players" class="btn-secondary">SET</button>
+            </div>
+        </section>
+
+        <!-- Answer Mode Selection -->
+        <section id="screen-mode" class="screen">
+            <h2 class="section-title">CHOOSE MODE</h2>
+            <div class="mode-grid">
+                <button class="btn-mode-card" data-mode="yesno">
+                    <span class="mode-icon">✓/✗</span>
+                    <span class="mode-name">STANDARD</span>
+                    <span class="mode-desc">Yes or No</span>
+                </button>
+                <button class="btn-mode-card" data-mode="custom">
+                    <span class="mode-icon">⋮</span>
+                    <span class="mode-name">CUSTOM</span>
+                    <span class="mode-desc">Multiple Choice</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Host Screen -->
+        <section id="screen-host" class="screen">
+            <h2 class="section-title">THE QUESTION</h2>
+            <div class="card">
+                <input type="text" id="question-input" placeholder="Type your question..." autocomplete="off">
+
+                <div id="custom-answers-container" class="hidden">
+                    <p class="input-hint">Add 4 to 6 options:</p>
+                    <div class="custom-inputs-grid">
+                        <input type="text" class="custom-option-input" placeholder="Option 1">
+                        <input type="text" class="custom-option-input" placeholder="Option 2">
+                        <input type="text" class="custom-option-input" placeholder="Option 3">
+                        <input type="text" class="custom-option-input" placeholder="Option 4">
+                        <input type="text" class="custom-option-input" placeholder="Option 5 (Optional)">
+                        <input type="text" class="custom-option-input" placeholder="Option 6 (Optional)">
+                    </div>
+                </div>
+
+                <button id="btn-start" class="btn-primary">START VOTING</button>
+            </div>
+        </section>
+
+        <!-- Voting Screen -->
+        <section id="screen-voting" class="screen">
+            <div class="voting-header">
+                <p id="voting-question-head" class="persistent-question"></p>
+            </div>
+
+            <h2 id="display-question" class="question"></h2>
+
+            <div id="voting-controls" class="voting-grid">
+                <!-- Buttons dynamically generated -->
+            </div>
+
+            <div id="pass-controls" class="pass-container hidden">
+                <p class="status-msg">VOTE RECORDED!</p>
+                <p class="instruction">Pass to next player</p>
+                <button id="btn-next" class="btn-secondary">NEXT PLAYER</button>
+                <button id="btn-see-result" class="btn-primary hidden">SEE RESULT</button>
+            </div>
+
+            <button id="btn-finish-early" class="btn-ghost">END VOTING EARLY</button>
+        </section>
+
+        <!-- Reveal Screen -->
+        <section id="screen-reveal" class="screen">
+            <h2 class="reveal-title">THE RESULT...</h2>
+            <div id="reveal-bars-container" class="reveal-bars-container">
+                <!-- Bars dynamically generated -->
+            </div>
+            <div class="reveal-actions">
+                <button id="btn-new-question" class="btn-primary">NEW QUESTION</button>
+                <button id="btn-restart" class="btn-ghost">RESTART GAME</button>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+# Python / Virtual Environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Kivy
+.kivy/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Chrome
+google-chrome-stable_current_amd64.deb
